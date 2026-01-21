@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec; /* ពណ៌ផ្កាឈូកខ្ចី */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+        }
+
+        img {
+            width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        #yesBtn {
+            background-color: #4caf50; /* ពណ៌បៃតង */
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #noBtn {
+            background-color: #f44336; /* ពណ៌ក្រហម */
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #success-message {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="quiz-container">
+        <h1>ខ្ចី10$សិនមក</h1>
+        
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Z3R5amZ6eG56Z3R5amZ6eG56Z3R5amZ6eG56Z3R5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onclick="makeYesBigger()">No</button>
+        </div>
+    </div>
+
+    <div id="success-message">
+        <h1>អគុណហើយ</h1>
+        <img src="https://i.pinimg.com/1200x/21/41/ef/2141ef53a0bfa3aadcb2de0286264f9c.jpg">
+    </div>
+
+    <script>
+        let fontSize = 18;
+        let padding = 10;
+
+        function makeYesBigger() {
+            // បង្កើនទំហំអក្សរ និងចន្លោះប៊ូតុង Yes
+            fontSize += 20;
+            padding += 10;
+            
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.style.fontSize = fontSize + 'px';
+            yesBtn.style.padding = padding + 'px ' + (padding * 2) + 'px';
+
+            // ប្តូរអក្សរលើប៊ូតុង No បន្តិចម្តងៗ (ជាជម្រើសបន្ថែម)
+            const noBtn = document.getElementById('noBtn');
+            const messages = ["កុំចឹងមើល", "កុំចឹងមើល", "កុំចឹងមើល", "កុំចឹងមើល", "កុំចឹងមើល...", "កុំចឹងមើល"];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            noBtn.innerText = randomMessage;
+        }
+
+        function celebrate() {
+            // លាក់សំណួរ ហើយបង្ហាញសារអបអរ
+            document.getElementById('quiz-container').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html> 
